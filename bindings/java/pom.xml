@@ -11,7 +11,7 @@
 
   <name>wickra-exchange</name>
   <description>Streaming-native, unified connectivity for the ten largest crypto exchanges, with paper and replay simulators — for the JVM over the Wickra C ABI (FFM/Panama).</description>
-  <url>https://github.com/wickra-lib/wickra-exchange</url>
+  <url>https://exchange.wickra.org</url>
 
   <!-- Maven Central rejects a POM without a license URL, a developer and an
        scm block, so these are required metadata rather than decoration. The

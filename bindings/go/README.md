@@ -100,6 +100,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-exchange>
 - **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
+- **Go API page:** <https://exchange.wickra.org/api/go>
 - **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/go)
 
 Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any

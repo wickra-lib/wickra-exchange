@@ -49,6 +49,8 @@ println!("{} filled at {:?}", order.filled_quantity, order.average_price);
 
 **Part of the [Wickra ecosystem](#ecosystem):** the same data-driven core and ten-language binding surface also power [wickra-backtest](https://github.com/wickra-lib/wickra-backtest), [wickra-terminal](https://github.com/wickra-lib/wickra-terminal), [wickra-screener](https://github.com/wickra-lib/wickra-screener) and 20 more — see [the full list](https://github.com/wickra-lib).
 
+**Site:** [exchange.wickra.org](https://exchange.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+
 A single, compile-time-typed `Exchange` trait spans the ten largest venues
 (Binance, OKX, Bybit, Coinbase, Upbit, Bitget, Gate.io, Kraken, KuCoin, HTX)
 behind bespoke authentication and WebSocket state machines. Market-data streams
