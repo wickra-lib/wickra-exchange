@@ -21,7 +21,7 @@
   "bugs": {
     "url": "https://github.com/wickra-lib/wickra-exchange/issues"
   },
-  "homepage": "https://github.com/wickra-lib/wickra-exchange",
+  "homepage": "https://exchange.wickra.org",
   "files": [
     "index.js",
     "index.d.ts",
