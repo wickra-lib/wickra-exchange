@@ -77,6 +77,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-exchange>
 - **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
+- **Python API page:** <https://exchange.wickra.org/api/python>
 - **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/python)
 
 Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
