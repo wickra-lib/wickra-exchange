@@ -88,7 +88,7 @@ page; the browser-safe slice of *public market data* remains covered by
 
 ## Status
 
-**0.2.3 — the current release.** Ten exchanges behind one typed API — market
+**0.2.4 — the current release.** Ten exchanges behind one typed API — market
 data and signed execution — in nine languages, the deterministic paper exchange in
 those and in WASM, the golden replay tapes, property + fuzz tests, benchmarks and one
 runnable example per language are in place and green in CI on Linux, macOS and Windows.
