@@ -15,10 +15,8 @@ through the same API a live venue uses.
 
 ## C / C++ — `examples/c/`
 
-Build the library first (`cargo build -p wickra-exchange-c --release`), then build and run
-the examples via CMake, as the CI C ABI job does:
-
 ```bash
+cargo build -p wickra-exchange-c --release
 cmake -S examples/c -B examples/c/build
 cmake --build examples/c/build --config Release
 ctest --test-dir examples/c/build -C Release --output-on-failure
@@ -67,8 +65,8 @@ ctest --test-dir examples/c/build -C Release --output-on-failure
 
 ## WASM — `examples/wasm/`
 
-Build the WASM package, serve the repository root, and open the page in a browser;
-the module script inside it is what runs (CI parses it with `node --check`):
+A page with fields for market, mark price and quantity; each click buys on a fresh
+paper account and lists fill, balances and events:
 
 ```bash
 wasm-pack build bindings/wasm --target web
@@ -81,6 +79,7 @@ python -m http.server 8000     # then open http://localhost:8000/examples/wasm/
 
 ## Example datasets
 
-The examples are self-contained: the spec and the input are inline, so there is
-no shared `data/` directory to load. The cross-language golden fixtures, which
-every binding is checked against byte for byte, live in [`../golden/`](../golden).
+None: the paper accounts start with 100 000 USDT and a price of 20 000 set in the
+program, and `replay.c` has its five prices in an array. `ticker.rs` is the one
+example that goes online. Recorded sessions for the tests are in
+[`../golden/replay/`](../golden/replay).

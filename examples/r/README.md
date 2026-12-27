@@ -1,22 +1,22 @@
 # Wickra Exchange examples — R
 
-Runnable R examples for the [Wickra Exchange R binding](../../bindings/r). The package compiles a thin
-`.Call` glue layer against the C ABI library, so build the library and install
-the package first (the CI examples job does exactly this):
+Fifteen lines of `wickraexchange`: a paper account, one order, the balances.
+Install the package from r-universe, or this checkout's
+[binding](../../bindings/r) against a client you built:
 
 ```bash
 cargo build -p wickra-exchange-c --release
-R CMD INSTALL bindings/r
+WKEX_INC="$PWD/bindings/c/include" WKEX_LIB="$PWD/target/release" R CMD INSTALL bindings/r
 ```
 
 ## Run
 
 ```bash
-Rscript examples/r/<example>.R
+Rscript examples/r/paper_trade.R
 ```
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `paper_trade.R` | A runnable example against this binding. |
+| `paper_trade.R` | Buys one BTC for paper USDT and shows what fees and slippage left over. |

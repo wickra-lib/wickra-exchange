@@ -11,8 +11,6 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
 **One typed API. Ten exchanges. Eight languages — for Python. `pip install wickra-exchange` — prebuilt wheels for Linux, macOS and Windows, nothing to compile.**
 
 Python bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange):
@@ -22,11 +20,8 @@ offline paper and replay simulators that share the exact same API.
 ## Install
 
 ```bash
-pip install wickra-exchange
+pip install wickra-exchange     # CPython 3.9+; brings its own TLS and WebSocket client
 ```
-
-Pre-built wheels ship for Linux, macOS and Windows — there is nothing to
-compile and no C library to track down.
 
 ### Building from this repository (contributors)
 
@@ -60,29 +55,22 @@ while (events := ex.poll_events()):
 #   ex = wx.Exchange.connect("binance", creds)
 ```
 
-The same strategy runs **paper, replay and live** by swapping the constructor.
+Only the line that creates `ex` differs between a paper account, a replay and a
+venue; `place_order`, `balances` and `poll_events` stay as they are.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of PyO3, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+Python is close to Go here: 556 ns for `ticker`, 1 533 ns for a paper order, 0.7 µs
+of it for the way into Rust and back. Signing a request adds about 2 µs, and then
+the venue takes its millisecond
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
 - **Python API page:** <https://exchange.wickra.org/api/python>
-- **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/python)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/python/paper_trade.py`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/python/paper_trade.py)
+- **For ccxt users:** [ccxt-migration.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/ccxt-migration.md)
+- **What works where:** [CAPABILITIES.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/CAPABILITIES.md), venue by venue
 
 ## Security
 

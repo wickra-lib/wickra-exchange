@@ -10,12 +10,8 @@ ABI, where a panic is undefined behaviour.
 
 ```bash
 cargo install cargo-fuzz
-rustup toolchain install nightly-2026-07-01
+rustup toolchain install nightly-2026-07-01   # the version CI fuzzes with
 ```
-
-The date is the family's fuzz nightly, pinned in `ci.yml`: a rolling `nightly`
-regressed with a codegen ICE unrelated to this code, so every repository moves
-the date together, on purpose.
 
 ## Targets
 
@@ -38,12 +34,12 @@ cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu ws_frame
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu orderbook_diff
 ```
 
-Each run continues until a crash is found or it is interrupted. A short
-time-boxed smoke run is what CI does:
+`response_parse` and `ws_frame` deserve the long runs, hours rather than minutes.
+CI gives each target 30 seconds:
 
 ```bash
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu response_parse -- -max_total_time=30
 ```
 
-The expectation for every target is that it never panics: malformed or
-adversarial input must surface as an `Err` or an in-band error, never a crash.
+A frame that makes no sense has to end as an `Err` the bot can log. A bot that
+aborts on one leaves its open orders behind at the venue.

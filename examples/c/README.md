@@ -1,9 +1,7 @@
 # Wickra Exchange — C / C++ examples
 
-The Wickra Exchange C ABI is a single shared/static library plus a generated header
-([`bindings/c/include/wickra_exchange.h`](../../bindings/c/include/wickra_exchange.h)). Any C-capable
-language links against the same artifact; these examples show the plain-C path
-and, through [`wickra_exchange.hpp`](../../bindings/c/include/wickra_exchange.hpp), the C++ one.
+A replay in C and a paper trade in C++, both offline and both on the plain header
+[`wickra_exchange.h`](../../bindings/c/include/wickra_exchange.h).
 
 ## Build the library
 
@@ -13,15 +11,7 @@ From the workspace root:
 cargo build -p wickra-exchange-c --release
 ```
 
-This produces, in `target/release/`:
-
-| Platform | Shared library | Link target |
-|----------|----------------|-------------|
-| Linux    | `libwickra_exchange.so`     | `-lwickra_exchange` |
-| macOS    | `libwickra_exchange.dylib`  | `-lwickra_exchange` |
-| Windows (MSVC) | `wickra_exchange.dll` | `wickra_exchange.dll.lib` (import lib) |
-
-A static library (`libwickra_exchange.a` / `wickra_exchange.lib`) is emitted alongside.
+CMake takes it from `target/release/`.
 
 ## Build and run the examples
 
@@ -53,7 +43,8 @@ gcc examples/c/replay.c -I bindings/c/include target/release/wickra_exchange.dll
 
 ## Usage shape
 
-Every call follows the same handle discipline: construct from a spec JSON, drive
-with command JSON, read the response, free the handle exactly once. `wickra_exchange.h` is
-the whole contract; the C++ header, where one ships, wraps the handle in a
-move-only RAII type. See [`bindings/c/README.md`](../../bindings/c/README.md).
+Open an account (`wickra_paper_new`, `wickra_replay_new`, `wickra_connect`), loop
+over `wickra_exchange_poll`, place orders into a `WickraOrder` on your stack, free
+the account. Each call returns `WICKRA_OK` or a negative code; the examples assert
+on it, which makes them the C tests of `ctest` too. More in
+[`bindings/c/README.md`](../../bindings/c/README.md).

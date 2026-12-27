@@ -11,8 +11,6 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
 **One typed API. Ten exchanges. Eight languages — for Node.js. `npm install wickra-exchange` — prebuilt native binary, no system dependencies.**
 
 Node.js bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange):
@@ -22,12 +20,8 @@ offline paper and replay simulators that share the exact same API.
 ## Install
 
 ```bash
-npm install wickra-exchange
+npm install wickra-exchange     # Node.js 22 or newer
 ```
-
-The native addon ships as a prebuilt binary per platform (Linux, macOS,
-Windows — x64 and arm64), selected automatically through optional
-dependencies. There is nothing to compile.
 
 ### Building from this repository (contributors)
 
@@ -65,29 +59,21 @@ while ((events = rex.pollEvents()).length) {
 //   const live = Exchange.connect("binance", creds);
 ```
 
-The same strategy runs **paper, replay and live** by swapping the constructor.
+`paper`, `replayTrades` and `connect` all return an `Exchange`. Write the strategy
+against that and choose the backend from an environment variable.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of napi-rs, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+From Node a paper order takes 2 669 ns and a ticker 1 467 ns, 1.8 µs per order more
+than inside Rust. Decoding one trade frame of a stream costs the core 0.85 µs
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
-- **Node.js API page:** <https://exchange.wickra.org/api/node>
-- **Runnable example:** [`examples/node/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/node)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://exchange.wickra.org/api/node>
+- **Example:** [`examples/node/paper_trade.js`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/node/paper_trade.js)
+- **Coming from ccxt:** the [migration guide](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/ccxt-migration.md) maps its calls to these
+- **In a page:** [`wickra-exchange-wasm`](https://www.npmjs.com/package/wickra-exchange-wasm) has the paper and replay accounts
 
 ## Security
 

@@ -11,8 +11,6 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
 **One typed API. Ten exchanges. Eight languages — for Go. `go get github.com/wickra-lib/wickra-exchange-go` — over the C ABI via cgo, prebuilt library bundled in the module.**
 
 [Wickra Exchange](https://github.com/wickra-lib/wickra-exchange) is one
@@ -26,25 +24,15 @@ behind every language.
 
 ## Install
 
-Use the published **`wickra-exchange-go`** module, which bundles the prebuilt C ABI
-library for every platform, so `go get` + `go build` works with no extra steps
-(a C compiler is still required, as the binding uses cgo):
-
 ```bash
-go get github.com/wickra-lib/wickra-exchange-go
+go get github.com/wickra-lib/wickra-exchange-go   # cgo, so with a C compiler
+# On Windows ship wickra_exchange.dll with your bot, beside the .exe
 ```
-
-`wickra-exchange-go` is generated from this directory by the release pipeline: it mirrors
-the Go sources, the vendored C ABI header (`include/wickra_exchange.h`) and the prebuilt
-libraries under `lib/<goos>_<goarch>/`. On Linux/macOS the library path is baked
-in via rpath; on Windows the DLL must be discoverable at run time (next to the
-executable or on `PATH`).
 
 ### Building from this repository (contributors)
 
-This `bindings/go` directory is the development source. To build it directly,
-compile the C ABI hub and stage the library into the per-platform directory cgo
-links against:
+The module above is published from here, with the compiled client added. In the
+repository you add it yourself, for the platform you are on:
 
 ```bash
 cargo build -p wickra-exchange-c --release
@@ -87,25 +75,15 @@ streams).
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of cgo over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+A paper `Ticker` is 400 ns, a paper order 1 553 ns: Go adds 0.7 µs to an order
+that a venue answers in a millisecond or more. Measured by `benchmarks/go`, table in
+[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md#what-a-binding-costs).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
 - **Go API page:** <https://exchange.wickra.org/api/go>
-- **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/go)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/go/paper_trade.go`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/go/paper_trade.go)
+- **Streams and reconnects:** [STREAMING.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/STREAMING.md); recipes: [Cookbook.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/Cookbook.md)
 
 ## Security
 
