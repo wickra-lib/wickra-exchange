@@ -29,7 +29,7 @@ problems.** Report privately through either channel:
 Include a description, affected version/commit, reproduction steps and impact.
 **Never include real API keys, secrets or signed request payloads** — redact them.
 
-We aim to acknowledge within a few days, agree a disclosure timeline, and credit
+We acknowledge a report within 5 working days, agree a disclosure timeline, and credit
 reporters who wish to be named once a fix ships.
 
 ## Before you hand it your keys
