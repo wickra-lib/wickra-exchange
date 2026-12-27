@@ -342,8 +342,8 @@ Measured figures, the methodology and the machine they were taken on are in
 This repository is where Wickra reaches a venue. The products that show or scan a
 live market take their data from it:
 
-- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — charts and
-  orders in a terminal window or a browser
+- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — market data
+  in a terminal window or a browser, read-only
 - [**wickra-radar**](https://github.com/wickra-lib/wickra-radar) and
   [**wickra-screener**](https://github.com/wickra-lib/wickra-screener) — alerts and
   scans over many symbols at once
