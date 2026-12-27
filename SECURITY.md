@@ -32,6 +32,20 @@ Include a description, affected version/commit, reproduction steps and impact.
 We aim to acknowledge within a few days, agree a disclosure timeline, and credit
 reporters who wish to be named once a fix ships.
 
+## Before you hand it your keys
+
+This library signs orders with your API secret. Check first that the file you install
+was built by this repository. Crates, wheels, sdist, NuGet package, jar and C ABI
+archives are attested:
+
+```bash
+gh attestation verify <file> --repo wickra-lib/wickra-exchange
+```
+
+`npm audit signatures` does the same for the npm package. Both, the signed tag and the
+way dependencies are chosen and audited are explained on
+[Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain).
+
 ## Scope
 
 In scope: signing correctness, leakage of secret material (logs, errors, memory),
