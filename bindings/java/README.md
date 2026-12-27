@@ -30,14 +30,14 @@ Maven:
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-exchange</artifactId>
-  <version>0.2.3</version>
+  <version>0.2.4</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("org.wickra:wickra-exchange:0.2.3")
+implementation("org.wickra:wickra-exchange:0.2.4")
 ```
 
 The client is inside the jar; `-Dnative.lib.dir=<dir>` makes it load one you built.
