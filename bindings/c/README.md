@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/ci.svg)](https://github.com/wickra-lib/wickra-exchange/actions/workflows/ci.yml)
@@ -11,9 +11,7 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
-**One typed API. Ten exchanges. Eight languages — for C / C++. `cargo build -p wickra-exchange-c --release` — a prebuilt shared/static library plus a generated `wickra_exchange.h`, no system dependencies.**
+**One typed API. Ten exchanges. Nine languages — for C / C++. `wickra_exchange.h` and one library, TLS and WebSockets included.**
 
 The C ABI for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange) —
 the hub every C-capable language (C, C++, C#, Go, Java, R) links against. It
@@ -22,17 +20,12 @@ exposes the crate's synchronous, pull-based API over an opaque handle with plain
 
 ## Install
 
-Grab the prebuilt header + library for your platform from the
-[GitHub releases](https://github.com/wickra-lib/wickra-exchange/releases) — each archive
-has `wickra_exchange.h`, the C++ wrapper where the binding ships one, and the shared/static
-library — or build from source:
-
 ```bash
-cargo build -p wickra-exchange-c --release
-# -> target/release/libwickra_exchange.{so,dylib} or wickra_exchange.dll (+ import lib) + a staticlib
+# wickra-exchange-c-<target>.tar.gz on the releases page: include/ and lib/, for
+# Linux, macOS and Windows on x64 and arm64
+#   https://github.com/wickra-lib/wickra-exchange/releases
+cc bot.c -I include -L lib -lwickra_exchange -lm -o bot
 ```
-
-Then compile against the header and link the library.
 
 ### Building from this repository (contributors)
 
@@ -50,7 +43,7 @@ Licensed under `MIT OR Apache-2.0`.
 
 ## Quick start
 
-[`examples/c/replay.c`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/c/replay.c) is the runnable example the CI smoke job executes; in full:
+[`examples/c/replay.c`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/c/replay.c) replays five prices and buys on a breakout, without network or keys:
 
 ```c
 /* Replay-parity example: a recorded tape drives a signal that fills on the book.
@@ -149,24 +142,16 @@ by cbindgen and committed; CI fails if it drifts from the source.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the C ABI itself, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+On a paper account `wickra_exchange_ticker` takes 188 ns and an order 1 254 ns,
+0.4 µs more than from Rust. Against a venue, signing (2 µs) and the network decide.
+[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md)
+lists both, `benchmarks/c` has the program.
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
-- **Runnable example:** [`examples/c/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/c)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://exchange.wickra.org/api/c>
+- **What each venue supports:** [CAPABILITIES.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/CAPABILITIES.md); how it signs: [AUTH.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/AUTH.md)
+- **C++:** the header is `extern "C"`; [`examples/c/paper.cpp`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/c/paper.cpp) shows it
 
 ## Security
 

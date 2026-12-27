@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/ci.svg)](https://github.com/wickra-lib/wickra-exchange/actions/workflows/ci.yml)
@@ -11,9 +11,7 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
-**One typed API. Ten exchanges. Eight languages — for C#. `dotnet add package WickraExchange` — prebuilt native library, no system dependencies.**
+**One typed API. Ten exchanges. Nine languages — for C#. `dotnet add package WickraExchange` — prebuilt native library, no system dependencies.**
 
 .NET bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange)
 over the Wickra C ABI via P/Invoke. One synchronous, pull-based API over the ten
@@ -23,16 +21,11 @@ same API.
 ## Install
 
 ```bash
-dotnet add package WickraExchange
+dotnet add package WickraExchange     # .NET 8 or later
 ```
 
-The native library ships prebuilt per platform under `runtimes/<rid>/native/`,
-selected automatically. There is nothing to compile. Targets .NET 8 and later.
-
-Requires .NET 8+. The native library (`wickra_exchange`) must be resolvable on the
-loader path (`PATH` on Windows, `LD_LIBRARY_PATH` on Linux, `DYLD_LIBRARY_PATH` on
-macOS). The same strategy runs **paper, replay and live** by swapping the
-constructor. Licensed under `MIT OR Apache-2.0`.
+`Exchange.Paper`, `Exchange.ReplayTrades` and `Exchange.Connect` return the same class,
+so a bot tested against the first two needs one line changed to trade.
 
 ## Quick start
 
@@ -50,24 +43,16 @@ Console.WriteLine(ex.Balance("BTC"));    // 1.0
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of `[LibraryImport]` P/Invoke over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+`PlaceMarket` on a paper account takes 1 385 ns from C#, against 824 ns inside
+Rust, so reaching the client costs about 0.6 µs per order. `Ticker` alone is
+448 ns. The other languages are in
+[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md#what-a-binding-costs).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
-- **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/csharp)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **C# API page:** <https://exchange.wickra.org/api/csharp>
+- **Example:** [`examples/csharp/Program.cs`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/csharp/Program.cs), a paper trade
+- **Venues and symbols:** [EXCHANGES.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/EXCHANGES.md); futures: [DERIVATIVES.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/DERIVATIVES.md)
 
 ## Security
 

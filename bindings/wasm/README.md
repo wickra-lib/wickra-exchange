@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/ci.svg)](https://github.com/wickra-lib/wickra-exchange/actions/workflows/ci.yml)
@@ -11,9 +11,7 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
-**One typed API. Ten exchanges. Eight languages — for WASM. `npm install wickra-exchange-wasm` — pure WebAssembly, runs anywhere a modern JS engine does.**
+**The order and account API of Wickra Exchange without an exchange behind it. `npm install wickra-exchange-wasm` — pure WebAssembly, runs anywhere a modern JS engine does.**
 
 WebAssembly bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange):
 the offline **paper** and **replay** simulators, in the browser.
@@ -21,7 +19,7 @@ the offline **paper** and **replay** simulators, in the browser.
 ## Install
 
 ```bash
-npm install wickra-exchange-wasm
+npm install wickra-exchange-wasm   # wasm-pack's bundler build, for Vite or webpack; it has no init()
 ```
 
 ### Building from this repository (contributors)
@@ -40,9 +38,8 @@ for the browser build.
 ## Quick start
 
 ```js
-import init, { Exchange, OrderRequest } from "wickra-exchange-wasm";
-
-await init();
+import { Exchange, OrderRequest } from "wickra-exchange-wasm";
+// With a --target web build: import init from "./pkg/...js" and await init() first.
 
 const ex = Exchange.paper({ USDT: 100_000 }, 1, 5, 10); // maker/taker/slippage bps
 ex.setPrice("BTC/USDT", 20_000);
@@ -107,24 +104,16 @@ off the browser.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of wasm-bindgen, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+None is published for this package: what a call into WebAssembly costs depends on
+the browser's engine. The native figures for the same paper account, 62 ns per
+ticker and 824 ns per order, are in
+[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md#what-a-binding-costs).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
-- **Runnable example:** [`examples/wasm/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/wasm)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Demo page:** [`examples/wasm/paper_trade.html`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/wasm/paper_trade.html)
+- **The simulators' order rules:** [ARCHITECTURE.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/ARCHITECTURE.md)
+- **To trade for real,** move the strategy to [`wickra-exchange`](https://www.npmjs.com/package/wickra-exchange) on Node
 
 ## Security
 

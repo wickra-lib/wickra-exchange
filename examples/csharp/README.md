@@ -1,22 +1,22 @@
 # Wickra Exchange examples — C#
 
-Runnable C# examples for the [Wickra Exchange C# binding](../../bindings/csharp). The binding consumes the C ABI
-library through P/Invoke, so build it once before running anything:
+`Program.cs` opens a paper account with 100 000 USDT, buys one BTC at market and
+prints the fill. It references the [C# binding](../../bindings/csharp) as a
+project, which needs the native client built and findable:
 
 ```bash
 cargo build -p wickra-exchange-c --release
+export LD_LIBRARY_PATH="$PWD/target/release"     # Windows: add it to PATH
 ```
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
-dotnet run --project examples/csharp/<Example>
+dotnet run --project examples/csharp
 ```
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `Program.cs` | Paper-trade differentiator demo. |
+| `Program.cs` | The paper trade, no keys and no network. CI builds it. |

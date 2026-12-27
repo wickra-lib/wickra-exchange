@@ -2,8 +2,10 @@
 
 `wickra-exchange` mirrors the tiering of the Wickra core and backtester: a Rust
 core, native PyO3/napi bindings, and a C ABI hub that reaches C, C++, C#, Go, Java
-and R — **eight languages**. There is no WASM binding (authenticated trading needs
-raw sockets and secret keys; a browser sandbox forbids both).
+and R — with Rust, Python and Node.js **nine languages** that reach the exchanges. The
+tenth binding, WASM, does not: authenticated trading needs raw sockets and secret keys,
+and a browser sandbox forbids both, so it carries the offline paper and replay
+simulators only.
 
 ## Crates
 
@@ -32,14 +34,14 @@ irreducible core that cannot be shared.
 
 ## Two deliberate deviations from the Wickra tiering
 
-1. **No WASM binding.** See above. The browser-safe slice — public market data —
-   is already covered elsewhere (`wickra-wasm` over a browser WebSocket).
+1. **No venue client in WASM.** See above. Public market data, the slice a browser may
+   have, is already covered elsewhere (`wickra-wasm` over a browser WebSocket).
 2. **Pull-based streams, not push callbacks.** Subscriptions fill a bounded
    buffer that the consumer drains with `poll_events() -> Vec<Event>`. Push
    callbacks out of a background thread need bespoke per-language glue (Python
    GIL, Go cgo, Java JNI, C# delegates) and break entirely for single-threaded R.
    Pull lets the consumer own its loop, so the C ABI carries streaming as trivially
-   as a synchronous call — across all eight languages, R included.
+   as a synchronous call — in every language, R included.
 
 ## The transport abstraction
 
@@ -85,7 +87,7 @@ A Rust trading backend depends on `wickra-core`, `wickra-backtest-core` and
 
 ## Parity
 
-Connectivity is I/O, so there is no byte-deterministic golden corpus. Parity is
-proven by **replay**: recorded exchange responses in `golden/replay/`, with each
-of the eight languages required to reproduce the normalised structs in
-`golden/expected/`.
+Connectivity is I/O, so what a venue answers cannot be pinned byte for byte. Parity is
+proven by **replay**: every binding, WASM included, plays the tapes in `golden/replay/`
+through a fixed strategy and must arrive at the fill price and the balances in
+`golden/expected/`. C++ is a header over the C ABI and shares its test.

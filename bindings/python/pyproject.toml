@@ -30,7 +30,7 @@ dependencies = []
 test = ["pytest>=7"]
 
 [project.urls]
-Homepage = "https://github.com/wickra-lib/wickra-exchange"
+Homepage = "https://exchange.wickra.org"
 Repository = "https://github.com/wickra-lib/wickra-exchange"
 Issues = "https://github.com/wickra-lib/wickra-exchange/issues"
 

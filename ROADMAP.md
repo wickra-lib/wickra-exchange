@@ -1,13 +1,13 @@
 # Roadmap
 
 `wickra-exchange` is built out in phases, mirroring the proven structure of the
-Wickra backtester. Each phase lands as reviewed, CI-green pull requests. Status
-below is updated as phases complete.
+Wickra backtester. Each phase lands as reviewed, CI-green pull requests. All ten
+have landed.
 
 ## Phases
 
 1. **Bootstrap** — workspace, core + facade crates, governance, supply-chain
-   config, CI/OSSF scaffolding. *In progress.*
+   config, CI/OSSF scaffolding.
 2. **Core** — the `Exchange`/`MarketData`/`Execution` traits, `Decimal` types,
    `Credentials`, and the connectivity machinery: options (market types), clock,
    weight-based rate limiter, retry/idempotency, instrument cache, unified symbol
@@ -30,7 +30,8 @@ below is updated as phases complete.
 8. **Ecosystem** — the `wickra-exchange-go` mirror repo and the r-universe entry.
 9. **Docs, benchmarks, examples** — guides, the capability matrix, a ccxt
    migration guide, and one runnable example per language.
-10. **Release** — version 0.1.0 to seven registries.
+10. **Release** — crates.io, PyPI, npm, NuGet, Maven Central, the Go module and
+    r-universe.
 
 ## Derivatives & advanced orders
 

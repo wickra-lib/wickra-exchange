@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/ci.svg)](https://github.com/wickra-lib/wickra-exchange/actions/workflows/ci.yml)
@@ -11,9 +11,7 @@
 
 ---
 
-> **▶ Live demo:** all 515 indicators over real Binance market data, computed live in your browser — **[live.wickra.org](https://live.wickra.org)** · zero backend, powered by `wickra-wasm`.
-
-**One typed API. Ten exchanges. Eight languages — for Java. `org.wickra:wickra-exchange` — prebuilt native library inside the jar, no JNI, no system dependencies.**
+**One typed API. Ten exchanges. Nine languages — for Java. `org.wickra:wickra-exchange` — prebuilt native library inside the jar, no JNI, no system dependencies.**
 
 JVM bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange)
 over the Wickra C ABI via the Java FFM (Panama) API — no JNI. One synchronous,
@@ -22,9 +20,7 @@ replay simulators that share the same API.
 
 ## Requirements
 
-- **Java 22 or later** (the FFM API is final since Java 22; no preview flag).
-- The FFM API is *restricted*: pass `--enable-native-access=ALL-UNNAMED` when you
-  run your application to silence the native-access warning.
+- **Java 22 or later**; start your bot with `java --enable-native-access=ALL-UNNAMED`.
 
 ## Install
 
@@ -44,12 +40,8 @@ Gradle:
 implementation("org.wickra:wickra-exchange:0.2.3")
 ```
 
-The native library ships prebuilt per platform inside the jar and is
-extracted automatically on first use. There is nothing to compile.
-
-Requires Java 22+ (FFM). The native library path is set via the `native.lib.dir`
-system property. The same strategy runs **paper, replay and live** by swapping the
-constructor. Licensed under `MIT OR Apache-2.0`.
+The client is inside the jar; `-Dnative.lib.dir=<dir>` makes it load one you built.
+`paper`, `replayTrades` and `connect` are factories of one class, `Exchange`.
 
 ## Quick start
 
@@ -67,24 +59,16 @@ try (Exchange ex = Exchange.paper(Map.of("USDT", 100_000.0), 0, 5, 0)) {
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the Java Foreign Function & Memory API over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md).
+Java has the dearest ticker of the table, 1 471 ns, and an order takes 3 150 ns,
+2.3 µs over Rust. That is still some three hundred thousand paper orders a second,
+far beyond what a venue accepts. See
+[BENCHMARKS.md](https://github.com/wickra-lib/wickra-exchange/blob/main/BENCHMARKS.md#what-a-binding-costs).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-exchange>
-- **Docs** (guides, spec reference, cookbook): <https://exchange.wickra.org>
-- **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-exchange/tree/main/examples/java)
-
-Wickra Exchange ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Java API page:** <https://exchange.wickra.org/api/java>
+- **Example:** [`examples/java/PaperTrade.java`](https://github.com/wickra-lib/wickra-exchange/blob/main/examples/java/PaperTrade.java), run as a single source file
+- **Keys, passphrases, signatures per venue:** [AUTH.md](https://github.com/wickra-lib/wickra-exchange/blob/main/docs/AUTH.md)
 
 ## Security
 

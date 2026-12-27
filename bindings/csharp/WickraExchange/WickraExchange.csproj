@@ -14,7 +14,7 @@
     <Authors>kingchenc</Authors>
     <Description>Streaming-native, unified connectivity for the ten largest crypto exchanges, with paper and replay simulators — for .NET over the Wickra C ABI.</Description>
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/wickra-lib/wickra-exchange</PackageProjectUrl>
+    <PackageProjectUrl>https://exchange.wickra.org</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wickra-lib/wickra-exchange</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>crypto;exchange;trading;connectivity;streaming;ffi;native</PackageTags>

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -17,7 +17,7 @@
 [![R-universe](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/r-universe.svg)](https://wickra-lib.r-universe.dev)
 [![License: MIT OR Apache-2.0](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/license.svg)](#license)
 [![OpenSSF Scorecard](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/scorecard.svg)](https://scorecard.dev/viewer/?uri=github.com/wickra-lib/wickra-exchange)
-[![OpenSSF Best Practices](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/best-practices.svg)](https://www.bestpractices.dev)
+[![OpenSSF Best Practices](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/best-practices.svg)](https://www.bestpractices.dev/projects/18834)
 [![Build provenance](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/provenance.svg)](https://github.com/wickra-lib/wickra-exchange/attestations)
 [![Docs](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/docs.svg)](https://exchange.wickra.org)
 [![Verified across 9 languages](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/verified.svg)](golden/)
@@ -25,7 +25,7 @@
 
 ---
 
-**One typed API. Ten exchanges. Eight languages.** Streaming-native crypto-exchange
+**One typed API. Ten exchanges. Nine languages.** Streaming-native crypto-exchange
 connectivity — market data *and* signed order execution — built on the
 [Wickra](https://github.com/wickra-lib/wickra) core.
 
@@ -43,11 +43,7 @@ let order = ex.place_order(&OrderRequest::market_buy(market, dec!(1)))?;
 println!("{} filled at {:?}", order.filled_quantity, order.average_price);
 ```
 
-> **▶ Live demos:** the backtester compiled to WebAssembly, an equity curve building bar by bar — **[backtest-live.wickra.org](https://backtest-live.wickra.org)**;
-> one StrategySpec side by side in Python, Rust, JS and Go — **[playground.wickra.org](https://playground.wickra.org)**;
-> all 515 indicators of the core over a real Binance feed — **[live.wickra.org](https://live.wickra.org)**. Zero backend, all of them.
-
-**Part of the [Wickra ecosystem](#ecosystem):** the same data-driven core and ten-language binding surface also power [wickra-backtest](https://github.com/wickra-lib/wickra-backtest), [wickra-terminal](https://github.com/wickra-lib/wickra-terminal), [wickra-screener](https://github.com/wickra-lib/wickra-screener) and 20 more — see [the full list](https://github.com/wickra-lib).
+Calls and types of each language are on **[exchange.wickra.org](https://exchange.wickra.org)**, the indicators you can feed with the streams on [docs.wickra.org](https://docs.wickra.org/Indicators-Overview).
 
 A single, compile-time-typed `Exchange` trait spans the ten largest venues
 (Binance, OKX, Bybit, Coinbase, Upbit, Bitget, Gate.io, Kraken, KuCoin, HTX)
@@ -60,8 +56,10 @@ What makes it more than "a typed ccxt" is that it **plugs straight into the rest
 of Wickra**:
 
 - **`PaperExchange`** — a first-class `Exchange` implementation that simulates
-  fills through the [wickra-backtest](https://github.com/wickra-lib/wickra-backtest)
-  engine. The *same* strategy runs paper ↔ live by swapping the implementation.
+  fills with the fee and slippage rules of
+  [wickra-backtest](https://github.com/wickra-lib/wickra-backtest), so a paper run
+  and a backtest agree. The *same* strategy runs paper ↔ live by swapping the
+  implementation.
 - **Microstructure-native feeds** — trades and depth arrive from the venue
   streams already shaped for `wickra-core`, and one call converts each into the
   exact input type the indicators consume (`Trade`, `OrderBook`, `CrossSection`)
@@ -69,9 +67,7 @@ of Wickra**:
   channels (funding, open interest, liquidations, positioning, mark/index) are
   typed too and fold into a `DerivativesTick`, and **all eight futures venues
   subscribe to them**. A venue that publishes no such channel refuses it rather
-  than subscribing to nothing — the matrix says which, and why. The matrix says which channel each venue publishes,
-  and where a venue publishes none it refuses rather than subscribing to
-  nothing. See [Derivatives feeds](docs/DERIVATIVES.md#derivatives-feeds).
+  than subscribing to nothing — the matrix says which, and why. See [Derivatives feeds](docs/DERIVATIVES.md#derivatives-feeds).
 - **`ReplayExchange`** — a recorded feed driven through the same trait, so a
   backtest runs on *real* recorded microstructure.
 
@@ -93,11 +89,10 @@ page; the browser-safe slice of *public market data* remains covered by
 ## Status
 
 **0.2.3 — the current release.** Ten exchanges behind one typed API — market
-data and signed execution — the deterministic paper exchange, all ten language
-bindings, the byte-exact golden corpus, property + fuzz tests, benchmarks and one
-runnable example per language are in place and green across the full CI matrix
-(10 languages × 3 OS). [ROADMAP.md](ROADMAP.md) has what is done, what is open
-and what is not planned.
+data and signed execution — in nine languages, the deterministic paper exchange in
+those and in WASM, the golden replay tapes, property + fuzz tests, benchmarks and one
+runnable example per language are in place and green in CI on Linux, macOS and Windows.
+[ROADMAP.md](ROADMAP.md) has what is done, what is open and what is not planned.
 
 > ⚠️ **Real orders move real money.** Every signed-execution code path is
 > safety-critical. Use withdrawal-disabled keys, test against exchange testnets
@@ -343,36 +338,24 @@ Measured figures, the methodology and the machine they were taken on are in
 
 ## Ecosystem
 
-Part of the [Wickra](https://github.com/wickra-lib/wickra) family — each one a
-data-driven core with a CLI and the same ten-language binding surface:
+This repository is where Wickra reaches a venue. The products that show or scan a
+live market take their data from it:
 
-- [**wickra**](https://github.com/wickra-lib/wickra) — main library (Rust core + Python / Node.js / WASM bindings + a C ABI for C / C++ / C# / Go / Java / R)
-- [**wickra-playground**](https://github.com/wickra-lib/wickra-playground) — a polyglot strategy playground: one StrategySpec live side by side in Python, Rust, JS and Go, entirely in the browser
-- [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest) — event-driven backtester over the Wickra core
-- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — the trading terminal: a TUI and a browser renderer over the stack
-- [**wickra-screener**](https://github.com/wickra-lib/wickra-screener) — parallel multi-symbol screening over 495 streaming indicators
-- [**wickra-xray**](https://github.com/wickra-lib/wickra-xray) — market-microstructure explorer: footprint, order-book heatmap, liquidation map, funding/OI divergence
-- [**wickra-radar**](https://github.com/wickra-lib/wickra-radar) — perp-universe alert radar: OI delta, funding flip, book imbalance, liquidation clusters, OI/price divergence
-- [**wickra-copilot**](https://github.com/wickra-lib/wickra-copilot) — local market copilot grounded in real order-book, liquidation and funding microstructure
-- [**wickra-shazam**](https://github.com/wickra-lib/wickra-shazam) — match an asset's current microstructure fingerprint against its entire history
-- [**wickra-benchmark**](https://github.com/wickra-lib/wickra-benchmark) — reproducible, golden-verified benchmark suite — recompute any (strategy, dataset, report) in ten languages and confirm it byte-for-byte
-- [**wickra-strategy-ci**](https://github.com/wickra-lib/wickra-strategy-ci) — Jest for trading strategies: golden-pin the report, catch regressions in CI, property-test against fuzzed data
-- [**wickra-verify**](https://github.com/wickra-lib/wickra-verify) — confirm or refute a claimed backtest report against its strategy and data, in ten languages
-- [**wickra-proof**](https://github.com/wickra-lib/wickra-proof) — Proof-of-Backtest: deterministic (spec, data) → report + blake3 hash, recomputable byte-for-byte in ten languages
-- [**wickra-zk**](https://github.com/wickra-lib/wickra-zk) — prove a backtest zero-knowledge — on-chain-verifiable performance without revealing the data or the strategy
-- [**wickra-impact**](https://github.com/wickra-lib/wickra-impact) — the backtester that knows you would have moved the market: agent-based fills on the real historical L2 order book
-- [**wickra-darwin**](https://github.com/wickra-lib/wickra-darwin) — evolutionary strategy search at millions of backtests per second, mutating and crossing JSON specs across the 495-indicator space
-- [**wickra-gym**](https://github.com/wickra-lib/wickra-gym) — a Gymnasium-compatible, microstructure-aware backtest environment with O(1) steps for deterministic RL rollouts
-- [**wickra-feature-store**](https://github.com/wickra-lib/wickra-feature-store) — OHLCV and microstructure streams into ML-ready feature matrices over 495 O(1) streaming indicators
-- [**wickra-genome**](https://github.com/wickra-lib/wickra-genome) — a vector database of the whole market: every asset a 495-dim live vector, for similarity search, clustering and anomaly detection
-- [**wickra-timemachine**](https://github.com/wickra-lib/wickra-timemachine) — scrub the whole market like a video — every symbol, full order book, rewound to any moment via deterministic re-fold
-- [**wickra-synth**](https://github.com/wickra-lib/wickra-synth) — deterministic synthetic market microstructure: OHLCV, order book, trades and funding from a single seed
-- [**wickra-compile**](https://github.com/wickra-lib/wickra-compile) — compile a strategy spec into a standalone deployable: a WASM module, a self-contained binary, or a `no_std` artifact
-- [**wickra-embed**](https://github.com/wickra-lib/wickra-embed) — allocation-free, `no_std` streaming indicators for bare-metal and HFT, byte-for-byte identical to the core
-- [**wickra-pico**](https://github.com/wickra-lib/wickra-pico) — the O(1) indicator core running bare-metal on a $5 Raspberry Pi Pico — the LED blinks on the EMA cross
+- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — market data
+  in a terminal window or a browser, read-only
+- [**wickra-radar**](https://github.com/wickra-lib/wickra-radar) and
+  [**wickra-screener**](https://github.com/wickra-lib/wickra-screener) — alerts and
+  scans over many symbols at once
+- [**wickra-xray**](https://github.com/wickra-lib/wickra-xray) — order book,
+  footprint and liquidations of one market
+- [**wickra-copilot**](https://github.com/wickra-lib/wickra-copilot) and
+  [**wickra-timemachine**](https://github.com/wickra-lib/wickra-timemachine) — ask
+  about the market, or rewind it
 
-Docs at [docs.wickra.org](https://docs.wickra.org); the marketing site and
-in-browser demo at [wickra.org](https://wickra.org).
+Below it lies [**wickra**](https://github.com/wickra-lib/wickra), whose
+`wickra-core` defines the `Trade`, `OrderBook` and `DerivativesTick` types the
+streams are converted into. What else exists:
+[github.com/wickra-lib](https://github.com/wickra-lib).
 
 ## Contributing
 
