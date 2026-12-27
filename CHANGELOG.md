@@ -25,7 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The READMEs say what this repository has.** The npm WebAssembly package is
   wasm-pack's bundler build without `init()`; the example READMEs named commands
   that do not exist; the paper account follows the cost rules of the backtester
-  but does not run on it.
+  but does not run on it. Nine languages reach the exchanges (the texts said eight,
+  nine and ten), and WASM is a tenth binding with the offline simulators only.
 - **Dependency updates from Dependabot (#297-#299):** `@napi-rs/cli` 3.11.1 in the
   Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0 and fourteen GitHub Actions.
 

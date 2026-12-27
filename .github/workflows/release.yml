@@ -1163,7 +1163,7 @@ jobs:
           fail_on_unmatched_files: false
           draft: true
           body: |
-            wickra-exchange ${{ github.ref_name }} — streaming-native crypto-exchange connectivity built on the Wickra core, across 8 languages: native Rust, Python, Node.js plus a C ABI hub for C, C++, C#, Go, Java, R.
+            wickra-exchange ${{ github.ref_name }} — streaming-native crypto-exchange connectivity built on the Wickra core, across 9 languages: native Rust, Python, Node.js plus a C ABI hub for C, C++, C#, Go, Java, R. The WASM package carries the offline paper and replay exchanges.
 
             ### Install
 

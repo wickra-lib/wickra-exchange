@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![CI](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/ci.svg)](https://github.com/wickra-lib/wickra-exchange/actions/workflows/ci.yml)
@@ -11,7 +11,7 @@
 
 ---
 
-**One typed API. Ten exchanges. Eight languages — for C#. `dotnet add package WickraExchange` — prebuilt native library, no system dependencies.**
+**One typed API. Ten exchanges. Nine languages — for C#. `dotnet add package WickraExchange` — prebuilt native library, no system dependencies.**
 
 .NET bindings for [`wickra-exchange`](https://github.com/wickra-lib/wickra-exchange)
 over the Wickra C ABI via P/Invoke. One synchronous, pull-based API over the ten

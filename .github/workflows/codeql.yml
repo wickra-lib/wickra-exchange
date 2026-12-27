@@ -41,8 +41,8 @@ jobs:
             build-mode: none
           - language: javascript-typescript
             build-mode: none
-          # The matrix covered three of the eight languages this repository
-          # ships. The five it left out are the ones where a memory mistake is
+          # The matrix covered three of the nine languages this repository
+          # ships. The six it left out are the ones where a memory mistake is
           # possible at all: bindings/c is the raw-pointer boundary, bindings/go
           # hands slice base addresses to C through unsafe.Pointer, bindings/r
           # compiles C into the CRAN package, and the C# and Java bindings own

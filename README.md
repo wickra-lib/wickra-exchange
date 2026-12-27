@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across ten languages" width="100%"></a>
+  <a href="https://wickra.org"><img src="https://raw.githubusercontent.com/wickra-lib/.github/main/profile/wickra-banner.svg?v=515-8" alt="Wickra Exchange — streaming-native crypto-exchange connectivity: one typed API over the ten largest exchanges, across nine languages" width="100%"></a>
 </p>
 
 [![Built on Wickra](https://raw.githubusercontent.com/wickra-lib/.github/main/profile/badges/wickra-exchange/built-on.svg)](https://github.com/wickra-lib/wickra)
@@ -25,7 +25,7 @@
 
 ---
 
-**One typed API. Ten exchanges. Eight languages.** Streaming-native crypto-exchange
+**One typed API. Ten exchanges. Nine languages.** Streaming-native crypto-exchange
 connectivity — market data *and* signed order execution — built on the
 [Wickra](https://github.com/wickra-lib/wickra) core.
 
@@ -89,11 +89,10 @@ page; the browser-safe slice of *public market data* remains covered by
 ## Status
 
 **0.2.3 — the current release.** Ten exchanges behind one typed API — market
-data and signed execution — the deterministic paper exchange, all ten language
-bindings, the byte-exact golden corpus, property + fuzz tests, benchmarks and one
-runnable example per language are in place and green across the full CI matrix
-(10 languages × 3 OS). [ROADMAP.md](ROADMAP.md) has what is done, what is open
-and what is not planned.
+data and signed execution — in nine languages, the deterministic paper exchange in
+those and in WASM, the golden replay tapes, property + fuzz tests, benchmarks and one
+runnable example per language are in place and green in CI on Linux, macOS and Windows.
+[ROADMAP.md](ROADMAP.md) has what is done, what is open and what is not planned.
 
 > ⚠️ **Real orders move real money.** Every signed-execution code path is
 > safety-critical. Use withdrawal-disabled keys, test against exchange testnets
